@@ -1,108 +1,115 @@
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reza Cyber Lab</title>
-
+    <title>Reza Cyber Lab | آزمایشگاه سایبری رضا</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body {
-            background: black;
-            color: #00ff00;
-            font-family: Courier New, monospace;
-            text-align: center;
-            margin: 0;
-            padding: 0;
-        }
-
-        h1 {
-            font-size: 50px;
-            text-shadow: 0 0 10px #00ff00;
-            margin-top: 30px;
-        }
-
-        h2 {
-            text-shadow: 0 0 8px #00ff00;
-        }
-
-        .container {
-            width: 80%;
-            margin: auto;
-        }
-
-        .box {
-            border: 1px solid #00ff00;
-            padding: 20px;
-            margin: 30px;
-            border-radius: 10px;
-            box-shadow: 0 0 15px #00ff00;
-        }
-
-        video {
-            width: 400px;
-            max-width: 90%;
-            margin: 20px;
-            border: 2px solid #00ff00;
-            border-radius: 10px;
-            background: #111;
-        }
-
-        img {
-            width: 300px;
-            max-width: 90%;
-            margin: 20px;
-            border: 2px solid #00ff00;
-            border-radius: 10px;
-        }
-
-        p {
-            font-size: 20px;
-            line-height: 1.8;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary-color: #00ff88; --secondary-color: #00ccff; --accent-color: #ff00ff; --bg-dark: #0a0a0f; --bg-card: rgba(20, 20, 35, 0.7); }
+        body { background: var(--bg-dark); color: var(--primary-color); font-family: "Vazirmatn", sans-serif; overflow-x: hidden; min-height: 100vh; position: relative; }
+        #particles-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #0f0f1a 100%); }
+        .loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-dark); display: flex; justify-content: center; align-items: center; z-index: 9999; transition: opacity 0.5s ease, visibility 0.5s ease; }
+        .loader.hidden { opacity: 0; visibility: hidden; }
+        .loader-spinner { width: 80px; height: 80px; border: 4px solid rgba(0, 255, 136, 0.2); border-top: 4px solid var(--primary-color); border-radius: 50%; animation: spin 1s linear infinite; box-shadow: 0 0 30px var(--primary-color); }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        header { padding: 60px 20px 40px; text-align: center; }
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color), 0 0 40px var(--primary-color), 0 0 80px var(--primary-color); margin-bottom: 10px; animation: titleGlow 2s ease-in-out infinite alternate; }
+        @keyframes titleGlow { from { text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color), 0 0 40px var(--primary-color); } to { text-shadow: 0 0 20px var(--primary-color), 0 0 40px var(--primary-color), 0 0 80px var(--primary-color), 0 0 120px var(--primary-color); } }
+        .subtitle { font-size: clamp(1rem, 2vw, 1.3rem); color: var(--secondary-color); text-shadow: 0 0 15px var(--secondary-color); }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 20px 60px; }
+        .box { background: var(--bg-card); backdrop-filter: blur(10px); border: 1px solid rgba(0, 255, 136, 0.3); padding: 40px 30px; margin: 40px auto; border-radius: 20px; box-shadow: 0 0 30px rgba(0, 255, 136, 0.2), inset 0 0 30px rgba(0, 255, 136, 0.05); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); opacity: 0; transform: translateY(50px); }
+        .box.visible { opacity: 1; transform: translateY(0); }
+        .box:hover { transform: translateY(-10px) scale(1.02); border-color: var(--primary-color); box-shadow: 0 0 50px rgba(0, 255, 136, 0.4), inset 0 0 50px rgba(0, 255, 136, 0.1); }
+        h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 30px; text-shadow: 0 0 20px var(--primary-color); position: relative; display: inline-block; }
+        .typing-text { font-size: clamp(1.1rem, 2vw, 1.3rem); line-height: 2.2; min-height: 100px; }
+        .cursor { display: inline-block; width: 3px; background: var(--primary-color); animation: blink 1s infinite; box-shadow: 0 0 10px var(--primary-color); }
+        @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; justify-items: center; }
+        .video-wrapper { position: relative; width: 100%; max-width: 450px; border-radius: 15px; overflow: hidden; border: 2px solid rgba(0, 255, 136, 0.4); box-shadow: 0 0 30px rgba(0, 255, 136, 0.3); transition: all 0.4s ease; background: #000; }
+        .video-wrapper:hover { transform: scale(1.05); border-color: var(--primary-color); box-shadow: 0 0 50px rgba(0, 255, 136, 0.6); }
+        video { width: 100%; height: auto; display: block; border-radius: 15px; }
+        .image-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; justify-items: center; }
+        .image-wrapper { position: relative; width: 100%; max-width: 400px; border-radius: 15px; overflow: hidden; border: 2px solid rgba(0, 255, 136, 0.4); box-shadow: 0 0 30px rgba(0, 255, 136, 0.3); transition: all 0.4s ease; cursor: pointer; }
+        .image-wrapper:hover { transform: scale(1.05) rotate(2deg); border-color: var(--accent-color); box-shadow: 0 0 50px rgba(255, 0, 255, 0.6); }
+        .image-wrapper img { width: 100%; height: auto; display: block; transition: transform 0.4s ease; }
+        .image-wrapper:hover img { transform: scale(1.1); }
+        .image-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.8)); padding: 20px; transform: translateY(100%); transition: transform 0.4s ease; }
+        .image-wrapper:hover .image-overlay { transform: translateY(0); }
+        .image-overlay span { color: #fff; font-size: 1.1rem; text-shadow: 0 0 10px var(--primary-color); }
+        .btn { display: inline-block; padding: 15px 40px; margin: 20px 10px; background: transparent; border: 2px solid var(--primary-color); color: var(--primary-color); font-family: "Vazirmatn", sans-serif; font-size: 1.1rem; border-radius: 50px; cursor: pointer; text-decoration: none; transition: all 0.3s ease; position: relative; overflow: hidden; box-shadow: 0 0 20px rgba(0, 255, 136, 0.3); }
+        .btn:hover { background: var(--primary-color); color: var(--bg-dark); box-shadow: 0 0 40px rgba(0, 255, 136, 0.8); transform: translateY(-3px); }
+        footer { text-align: center; padding: 40px 20px; border-top: 1px solid rgba(0, 255, 136, 0.3); background: rgba(10, 10, 15, 0.8); backdrop-filter: blur(10px); }
+        .social-links { margin-bottom: 20px; }
+        .social-links a { display: inline-flex; justify-content: center; align-items: center; width: 50px; height: 50px; margin: 0 10px; border: 2px solid var(--primary-color); border-radius: 50%; color: var(--primary-color); font-size: 1.5rem; transition: all 0.3s ease; text-decoration: none; box-shadow: 0 0 20px rgba(0, 255, 136, 0.3); }
+        .social-links a:hover { background: var(--primary-color); color: var(--bg-dark); box-shadow: 0 0 40px rgba(0, 255, 136, 0.8); transform: translateY(-5px) rotate(360deg); }
+        .footer-text { color: var(--secondary-color); text-shadow: 0 0 15px var(--secondary-color); font-size: 1.1rem; }
+        @media (max-width: 768px) { .box { margin: 30px auto; padding: 30px 20px; } .video-grid, .image-grid { grid-template-columns: 1fr; } h1 { font-size: 2.5rem; } .btn { padding: 12px 30px; font-size: 1rem; } }
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-color); border-radius: 5px; box-shadow: 0 0 10px var(--primary-color); }
     </style>
 </head>
 <body>
-
-    <h1>⚡ REZA CYBER LAB ⚡</h1>
-
+    <div class="loader" id="loader"><div class="loader-spinner"></div></div>
+    <canvas id="particles-canvas"></canvas>
+    <header>
+        <h1>⚡ REZA CYBER LAB ⚡</h1>
+        <p class="subtitle">آزمایشگاه امنیت سایبری و تکنولوژی‌های پیشرفته</p>
+    </header>
     <div class="container">
-
-        <div class="box">
-            <h2>درباره من</h2>
-            <p>
-                😎 این سایت توسط رضا ساخته شده
-                <br>
-                Powered By GitHub Pages
-            </p>
+        <div class="box" id="about-box">
+            <h2><i class="fas fa-user-astronaut"></i> درباره من</h2>
+            <div class="typing-text"><span id="typed-text"></span><span class="cursor">&nbsp;</span></div>
+            <div style="margin-top: 30px;"><a href="#" class="btn">تماس با من</a><a href="#" class="btn">دانلود رزومه</a></div>
         </div>
-
-        <div class="box">
-            <h2>🎬 ویدیو ها</h2>
-
-            <video controls>
-                <source src="static/video1.mp4" type="video/mp4">
-                مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
-            </video>
-
-            <video controls>
-                <source src="static/video2.mp4" type="video/mp4">
-                مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
-            </video>
-
-            <video controls>
-                <source src="static/video3.mp4" type="video/mp4">
-                مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
-            </video>
+        <div class="box" id="videos-box">
+            <h2><i class="fas fa-film"></i> گالری ویدیوها</h2>
+            <div class="video-grid">
+                <div class="video-wrapper"><video controls preload="metadata"><source src="static/video1.mp4" type="video/mp4">مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.</video></div>
+                <div class="video-wrapper"><video controls preload="metadata"><source src="static/video2.mp4" type="video/mp4">مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.</video></div>
+                <div class="video-wrapper"><video controls preload="metadata"><source src="static/video3.mp4" type="video/mp4">مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.</video></div>
+            </div>
         </div>
-
-        <div class="box">
-            <h2>🖼 تصاویر</h2>
-
-            <img src="static/photo1.jpg" alt="photo1">
-            <img src="static/photo2.jpg" alt="photo2">
+        <div class="box" id="images-box">
+            <h2><i class="fas fa-images"></i> گالری تصاویر</h2>
+            <div class="image-grid">
+                <div class="image-wrapper"><img src="static/photo1.jpg" alt="تصویر ۱"><div class="image-overlay"><span>📸 تصویر پروژه اول</span></div></div>
+                <div class="image-wrapper"><img src="static/photo2.jpg" alt="تصویر ۲"><div class="image-overlay"><span>📸 تصویر پروژه دوم</span></div></div>
+            </div>
         </div>
-
     </div>
-
+    <footer>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-telegram"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+        </div>
+        <p class="footer-text">😎 طراحی و توسعه توسط <strong style="color: var(--primary-color);">رضا</strong><br><span style="font-size: 0.9rem; opacity: 0.8;">Powered By GitHub Pages</span></p>
+    </footer>
+    <script>
+        window.addEventListener("load", () => { setTimeout(() => { document.getElementById("loader").classList.add("hidden"); }, 1500); });
+        const typedTextElement = document.getElementById("typed-text");
+        const texts = ["😎 سلام! من رضا هستم، متخصص امنیت سایبری و برنامه‌نویس", "💻 عاشق تکنولوژی‌های جدید و یادگیری مداوم", "🔐 تخصص من در زمینه تست نفوذ و امنیت شبکه است", "🚀 همیشه به دنبال چالش‌های جدید و پروژه‌های هیجان‌انگیز"];
+        let textIndex = 0, charIndex = 0, isDeleting = false, typingSpeed = 100;
+        function type() { const currentText = texts[textIndex]; if (isDeleting) { typedTextElement.textContent = currentText.substring(0, charIndex - 1); charIndex--; typingSpeed = 50; } else { typedTextElement.textContent = currentText.substring(0, charIndex + 1); charIndex++; typingSpeed = 100; } if (!isDeleting && charIndex === currentText.length) { isDeleting = true; typingSpeed = 2000; } else if (isDeleting && charIndex === 0) { isDeleting = false; textIndex = (textIndex + 1) % texts.length; typingSpeed = 500; } setTimeout(type, typingSpeed); }
+        setTimeout(type, 2000);
+        const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add("visible"); } }); }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+        document.querySelectorAll(".box").forEach(box => { observer.observe(box); });
+        const canvas = document.getElementById("particles-canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        const particles = []; const particleCount = 100;
+        class Particle { constructor() { this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height; this.size = Math.random() * 3 + 1; this.speedX = Math.random() * 2 - 1; this.speedY = Math.random() * 2 - 1; this.color = `rgba(0, ${Math.floor(Math.random() * 255) + 100}, ${Math.floor(Math.random() * 100) + 100}, ${Math.random() * 0.5 + 0.3})`; } update() { this.x += this.speedX; this.y += this.speedY; if (this.x > canvas.width || this.x < 0) this.speedX *= -1; if (this.y > canvas.height || this.y < 0) this.speedY *= -1; } draw() { ctx.fillStyle = this.color; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 15; ctx.shadowColor = this.color; } }
+        for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+        function connectParticles() { for (let a = 0; a < particles.length; a++) { for (let b = a; b < particles.length; b++) { const dx = particles[a].x - particles[b].x; const dy = particles[a].y - particles[b].y; const distance = Math.sqrt(dx * dx + dy * dy); if (distance < 150) { ctx.strokeStyle = `rgba(0, 255, 136, ${0.2 - distance / 750})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(particles[a].x, particles[a].y); ctx.lineTo(particles[b].x, particles[b].y); ctx.stroke(); } } } }
+        function animateParticles() { ctx.clearRect(0, 0, canvas.width, canvas.height); for (let i = 0; i < particles.length; i++) { particles[i].update(); particles[i].draw(); } connectParticles(); requestAnimationFrame(animateParticles); }
+        animateParticles();
+        window.addEventListener("resize", () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+        document.addEventListener("mousemove", (e) => { const boxes = document.querySelectorAll(".box"); const mouseX = e.clientX / window.innerWidth - 0.5; const mouseY = e.clientY / window.innerHeight - 0.5; boxes.forEach((box, index) => { const speed = (index + 1) * 10; box.style.transform = `translate(${mouseX * speed}px, ${mouseY * speed}px)`; }); });
+    </script>
 </body>
 </html>
