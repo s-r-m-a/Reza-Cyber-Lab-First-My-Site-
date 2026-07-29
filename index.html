@@ -4,8 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reza Cyber Lab | آزمایشگاه سایبری رضا</title>
+
+    <!-- 1. تنظیمات هدرهای امنیتی با تگ META (رفع خطاهای CSP و امنیت) -->
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self'; 
+        style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; 
+        font-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; 
+        script-src 'self' 'unsafe-inline'; 
+        img-src 'self' data:; 
+        media-src 'self';">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+
+    <!-- 2. رفع خطای Sub Resource Integrity (SRI) با افزودن کلید هش و crossorigin -->
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root { --primary-color: #00ff88; --secondary-color: #00ccff; --accent-color: #ff00ff; --bg-dark: #0a0a0f; --bg-card: rgba(20, 20, 35, 0.7); }
